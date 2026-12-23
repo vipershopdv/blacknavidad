@@ -65,7 +65,7 @@ export const buildPrintHTML = (client) => {
   </header>
   <div class="lookup-box">
     Consulta el estado de tus fuentes en
-    <strong class="lookup-url">${escapeHtml(new URL(ORDER_PORTAL_URL).hostname)}</strong>
+    <strong class="lookup-url">https://www.asados.asia</strong>
   </div>
   <div class="order-number">Número de pedido <strong>${escapeHtml(client.id)}</strong></div>
   <dl>
