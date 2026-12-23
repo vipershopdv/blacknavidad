@@ -34,7 +34,7 @@ export default function SiteHeader({ user, isHome, onHome, onAccess, onLogout })
             <LuHouse aria-hidden="true" /> Inicio
           </button>
           <a href="https://viper-shop.com/" target="_blank" rel="noopener noreferrer">
-            <LuShoppingBag aria-hidden="true" /> Viper Shop
+            <LuShoppingBag aria-hidden="true" /> Viper Digital
           </a>
         </nav>
         <div className="admin-account" ref={accountRef}>

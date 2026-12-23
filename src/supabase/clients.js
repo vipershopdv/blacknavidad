@@ -95,10 +95,10 @@ export const deleteClient = async (id) =>
   unwrap(await supabase.from("clients").delete().eq("id", id).select("id").single());
 
 export const updateFuentes = async (id, fuentesListas, totalFuentes) =>
-  unwrap(await supabase.from("clients")
+  toClient(unwrap(await supabase.from("clients")
     .update({
       fuentes_listas: fuentesListas,
       estado: fuentesListas >= totalFuentes ? "listo" : "espera",
     })
     .eq("id", id).eq("fuentes", totalFuentes).in("estado", ["espera", "listo"])
-    .select("id").single());
+    .select("*").single()));

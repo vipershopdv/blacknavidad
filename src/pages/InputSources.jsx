@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuCheck, LuClock, LuFlame, LuMinus, LuPlus, LuSave, LuSearch } from "react-icons/lu";
 import AdminConfirm from "../components/AdminConfirm";
 import AdminSection from "../layout/AdminSection";
@@ -12,6 +12,12 @@ export default function InputSources({ clients, updateFuentes }) {
 
   const active = clients.filter(({ estado }) => estado === "espera" || estado === "listo");
   const pending = active.filter((client) => changes[client.id] !== undefined && changes[client.id] !== client.fuentesListas);
+  useEffect(() => {
+    if (!pending.length) return;
+    const warnBeforeUnload = (event) => { event.preventDefault(); event.returnValue = ""; };
+    window.addEventListener("beforeunload", warnBeforeUnload);
+    return () => window.removeEventListener("beforeunload", warnBeforeUnload);
+  }, [pending.length]);
   const query = search.trim().toLowerCase();
   const visible = active.filter(({ id }) => id.toLowerCase().includes(query))
     .sort((a, b) => Number(a.fuentesListas >= a.fuentes) - Number(b.fuentesListas >= b.fuentes));
@@ -79,10 +85,10 @@ export default function InputSources({ clients, updateFuentes }) {
                   </div>
                   <div className="admin-stepper">
                     <button type="button" className="admin-icon-button admin-source-minus"
-                      aria-label={`Restar una fuente a ${client.id}`} disabled={ready === 0}
+                      aria-label={`Restar una fuente a ${client.id}`} disabled={saving || ready === 0}
                       onClick={() => changeCount(client, -1)}><LuMinus aria-hidden="true" /></button>
                     <button type="button" className="admin-icon-button admin-source-plus"
-                      aria-label={`Sumar una fuente a ${client.id}`} disabled={done}
+                      aria-label={`Sumar una fuente a ${client.id}`} disabled={saving || done}
                       onClick={() => changeCount(client, 1)}><LuPlus aria-hidden="true" /></button>
                   </div>
                 </div>

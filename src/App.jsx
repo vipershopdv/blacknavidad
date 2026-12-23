@@ -108,8 +108,9 @@ export default function App() {
   };
 
   const updateFuentes = async (id, fuentesListas, totalFuentes) => {
-    await saveFuentes(id, fuentesListas, totalFuentes);
+    const saved = await saveFuentes(id, fuentesListas, totalFuentes);
     void refreshClients.current?.();
+    setClients((current) => current.map((client) => client.id === id ? saved : client));
   };
 
   const handleLogout = async () => {

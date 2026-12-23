@@ -298,6 +298,8 @@
   gap: 16px;
 }
 .orders-column { min-width: 0; container-type: inline-size; }
+.orders-column { position: relative; background: var(--order-tint); border: 1px solid var(--order-line); border-radius: 8px; padding: 8px; }
+@media (min-width: 1081px) { .orders-board { min-height: calc(100svh - 180px); } .orders-column + .orders-column::before { content: ""; position: absolute; left: -9px; top: 0; bottom: 0; border-left: 1px solid var(--admin-line); } }
 .orders-column[data-lane="waiting"], .admin-order[data-status="espera"] {
   --order-ink: #225b97; --order-tint: #eaf2fc; --order-line: #d5e3f4;
 }
@@ -307,6 +309,9 @@
 .orders-column[data-lane="delivered"], .admin-order:is([data-status="entregado"], [data-status="atendido"]) {
   --order-ink: #57546e; --order-tint: #efedf5; --order-line: #e0dceb;
 }
+.orders-column[data-lane="waiting"] { --order-tint: #dceafa; }
+.orders-column[data-lane="ready"] { --order-tint: #dbefe4; }
+.orders-column[data-lane="delivered"] { --order-tint: #e7e3f2; }
 .orders-column-header {
   display: flex;
   align-items: center;
@@ -316,7 +321,7 @@
   border: 1px solid var(--order-line);
   border-radius: 8px;
   color: var(--order-ink);
-  background: var(--order-tint);
+  background: #fff;
 }
 .orders-column-header h2 { font-size: 14px; font-weight: 600; }
 .orders-status { width: 15px; flex-shrink: 0; }
@@ -351,8 +356,6 @@
   gap: 8px;
   min-width: 0;
   padding: 8px 2px 2px;
-  max-height: 64vh;
-  overflow: auto;
 }
 @container (min-width: 314px) {
   .orders-column-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -932,3 +935,7 @@
   .admin-login-form { padding-inline: 18px; }
   .admin-login-input input { font-size: 16px; }
 }
+/* Dashboard: jerarquía visual y acentos por estado. */
+.orders-count { min-width: 32px; padding: 3px 8px; border: 1px solid var(--order-line); border-radius: 999px; background: var(--order-tint); font-size: 14px; font-weight: 700; }
+.admin-order-name { color: var(--admin-ink); font-size: 14px; font-weight: 650; }
+.admin-order-meta strong.admin-order-balance { color: #9a5700; font-weight: 700; }
