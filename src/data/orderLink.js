@@ -1,4 +1,4 @@
-export const ORDER_PORTAL_URL = "https://blacknavidad-nine.vercel.app/";
+export const ORDER_PORTAL_URL = "https://asados.asia/";
 
 export const normalizeOrderNumber = (value = "") => {
   const raw = String(value ?? "").trim().toUpperCase().replace(/\s+/g, "");

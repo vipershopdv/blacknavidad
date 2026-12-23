@@ -5,7 +5,7 @@ import { buildPrintHTML } from "../src/data/printOrder.js";
 
 test("QR links always use the production portal and the selected order", () => {
   for (const value of ["C-5", "c5", " 5 ", "c - 5"]) {
-    assert.equal(getOrderLink(value), "https://blacknavidad-nine.vercel.app/?pedido=C-5");
+    assert.equal(getOrderLink(value), "https://asados.asia/?pedido=C-5");
   }
   assert.equal(new URL(getOrderLink("C-987654321")).searchParams.get("pedido"), "C-987654321");
 });
@@ -25,7 +25,7 @@ test("the QR is the last receipt section and contains no customer information", 
   assert.match(html, /Cliente &lt;prueba&gt;/);
   assert.match(html, /<figure class="ticket-qr">[\s\S]*<svg[^>]+viewBox=/);
   assert.match(html, /shape-rendering="crispEdges"/);
-  assert.match(html, /href="https:\/\/blacknavidad-nine\.vercel\.app\/\?pedido=C-5"/);
+  assert.match(html, /href="https:\/\/asados\.asia\/\?pedido=C-5"/);
   assert.match(html, /<\/figure>\s*<\/body>/);
   assert(html.indexOf('class="ticket-qr"') > html.indexOf("</footer>"));
   assert(!html.includes("999999999"));
