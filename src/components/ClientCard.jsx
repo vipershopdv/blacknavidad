@@ -52,7 +52,7 @@ Gracias por su preferencia.
         <span className="admin-order-name">{client.nombre}</span>
         <span className="admin-order-meta">
           <span>Total <strong>{formatMoney(client.total)}</strong></span>
-          <span>Saldo <strong className={debe > 0 ? "admin-order-balance" : undefined}>{formatMoney(debe)}</strong></span>
+          <span>Saldo pendiente <strong className={debe > 0 ? "admin-order-balance" : undefined}>{formatMoney(debe)}</strong></span>
         </span>
         {!showWhatsApp && <LuChevronRight className="admin-order-arrow" aria-hidden="true" />}
       </button>

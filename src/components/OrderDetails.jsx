@@ -10,7 +10,7 @@ const orderFields = [
 const paymentFields = [
   { name: "total", label: "Total", icon: LuCircleDollarSign },
   { name: "adelanto", label: "Adelanto", icon: LuHandCoins },
-  { name: "debe", label: "Saldo", icon: LuWallet },
+  { name: "debe", label: "Saldo pendiente", icon: LuWallet },
 ].map((field) => ({ ...field, type: "number", min: 0, step: "0.01", money: true, required: true }));
 
 export default function OrderDetails({ client, formData, onChange }) {

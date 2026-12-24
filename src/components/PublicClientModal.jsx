@@ -34,7 +34,7 @@ export default function PublicClientModal({ client, onClose }) {
   const metrics = [
     { label: "Total", value: client.total, icon: LuReceiptText },
     { label: "Adelanto", value: client.adelanto, icon: LuHandCoins },
-    { label: "Saldo", value: client.debe, icon: LuWallet, balance: true },
+    { label: "Saldo pendiente", value: client.debe, icon: LuWallet, balance: true },
   ];
 
   return (
@@ -86,9 +86,7 @@ export default function PublicClientModal({ client, onClose }) {
               </div>
             ))}
           </dl>
-          <p className="public-payment-note" data-due={hasBalance}>
-            {hasBalance ? "Saldo pendiente de pago" : <><LuCircleCheck aria-hidden="true" /> Sin saldo pendiente</>}
-          </p>
+          
         </section>
       )}
     </dialog>

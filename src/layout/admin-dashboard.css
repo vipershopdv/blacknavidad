@@ -711,7 +711,7 @@
   align-content: center;
   justify-items: center;
   gap: 7px;
-  padding: 20px 22px;
+  padding: 25px 22px;
   border-inline-start: 1px solid var(--admin-line);
   border-radius: 0 7px 7px 0;
   background: #eef2f6;
@@ -758,10 +758,11 @@
 .public-order-states [data-stage="delivered"] .public-order-state-icon { background: #eae6f1; color: #57546e; }
 
 .public-result {
-  --result-ink: #225b97;
-  --result-surface: #edf4fc;
-  --result-icon: #dceafb;
-  --progress-fill: #3d78ba;
+  /* En espera: azul más visible, sin perder contraste ni limpieza. */
+  --result-ink: #174f8a;
+  --result-surface: #dceafb;
+  --result-icon: #b9d7f8;
+  --progress-fill: #286fba;
   width: min(calc(100% - 24px), 560px);
   box-shadow: 0 20px 56px #1118273b;
 }
@@ -775,16 +776,18 @@
   .public-result[open] { animation: none; }
 }
 .public-result[data-stage="ready"] {
-  --result-ink: #185e48;
-  --result-surface: #eaf6ef;
-  --result-icon: #d5ecde;
-  --progress-fill: #208362;
+  /* Listo: verde más definido. */
+  --result-ink: #126344;
+  --result-surface: #d8f0e2;
+  --result-icon: #aee2c5;
+  --progress-fill: #16845b;
 }
 .public-result[data-stage="delivered"] {
-  --result-ink: #57546e;
-  --result-surface: #efedf5;
-  --result-icon: #e5e0ee;
-  --progress-fill: #71678a;
+  /* Entregado: violeta más visible. */
+  --result-ink: #55418a;
+  --result-surface: #e6def4;
+  --result-icon: #cdbdea;
+  --progress-fill: #7054a6;
 }
 .public-result-header {
   padding: 16px 20px 20px;
@@ -929,3 +932,1222 @@
 .orders-count { min-width: 32px; padding: 3px 8px; border: 1px solid var(--order-line); border-radius: 999px; background: var(--order-tint); font-size: 14px; font-weight: 700; }
 .admin-order-name { color: var(--admin-ink); font-size: 14px; font-weight: 650; }
 .admin-order-meta strong.admin-order-balance { color: #9a5700; font-weight: 700; }
+
+/* Pantalla pública: fondo exterior negro; navbar superior intacto. */
+.admin-shell:has(.public-order-page) {
+  background: #080a0f;
+}
+
+.admin-shell:has(.public-order-page) .public-order-page {
+  color: #f8fafc;
+}
+
+.admin-shell:has(.public-order-page) .public-order-brand,
+.admin-shell:has(.public-order-page) .public-order-heading h1,
+.admin-shell:has(.public-order-page) .public-order-states strong {
+  color: #f8fafc;
+}
+
+.admin-shell:has(.public-order-page) .public-order-brand span,
+.admin-shell:has(.public-order-page) .public-order-heading p,
+.admin-shell:has(.public-order-page) .public-order-states p {
+  color: #cbd5e1;
+}
+
+/* Panel del formulario en gris claro, sin borde ni contorno. */
+.admin-shell:has(.public-order-page) .public-order-panel {
+  background: #eef2f6;
+  border: 0;
+  box-shadow: none;
+}
+
+.admin-shell:has(.public-order-page) .public-order-form {
+  background: #eef2f6;
+  color: #202833;
+  border: 0;
+  border-radius: 7px 0 0 7px;
+}
+
+.admin-shell:has(.public-order-page) .public-order-form label {
+  color: #202833;
+}
+
+.admin-shell:has(.public-order-page) #public-order-help {
+  color: #596575;
+}
+
+.admin-shell:has(.public-order-page) .public-order-error {
+  color: #c62828;
+}
+
+.admin-shell:has(.public-order-page) .public-order-example {
+  background: #eef2f6;
+  color: #1d1d1f;
+}
+
+.admin-shell:has(.public-order-page) .public-order-states li {
+  border-top-color: #394150;
+}
+
+/* Nieve pequeña, densa y continua: el desplazamiento equivale exactamente
+   al tamaño del patrón repetido para evitar pausas o zonas vacías. */
+.public-order-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.public-order-snow {
+  position: fixed;
+  inset: 76px 0 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.public-order-page > .public-order-heading,
+.public-order-page > .public-order-panel,
+.public-order-page > .public-order-states {
+  position: relative;
+  z-index: 2;
+}
+
+.public-order-snow::before,
+.public-order-snow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  will-change: background-position;
+}
+
+.public-order-snow::before {
+  opacity: 0.9;
+  background-image:
+    radial-gradient(1.5px 1.5px at 22px 28px, #fff 98%, transparent),
+    radial-gradient(1px 1px at 88px 104px, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 151px 66px, #fff 98%, transparent),
+    radial-gradient(1px 1px at 46px 157px, #fff 98%, transparent);
+  background-size: 180px 180px;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
+  animation: public-snow-loop-a 5s linear infinite;
+}
+
+.public-order-snow::after {
+  opacity: 0.72;
+  background-image:
+    radial-gradient(1px 1px at 35px 48px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 119px 132px, #fff 98%, transparent),
+    radial-gradient(1px 1px at 168px 22px, #fff 98%, transparent),
+    radial-gradient(1px 1px at 72px 168px, #fff 98%, transparent);
+  background-size: 210px 210px;
+  animation: public-snow-loop-b 7s linear infinite;
+}
+
+@keyframes public-snow-loop-a {
+  from { background-position: 0 0; }
+  to { background-position: 0 180px; }
+}
+
+@keyframes public-snow-loop-b {
+  from { background-position: 0 0; }
+  to { background-position: 0 210px; }
+}
+
+@media (max-width: 660px) {
+  .public-order-snow { inset-block-start: 64px; }
+  .admin-shell:has(.public-order-page) .public-order-form {
+    border-radius: 7px 7px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-order-snow::before,
+  .public-order-snow::after {
+    animation: none;
+  }
+}
+
+
+/* Estados del pedido: fondos de iconos más intensos y visibles sobre el negro. */
+.admin-shell:has(.public-order-page) .public-order-state-icon {
+  background: #d5e7ff;
+  color: #145a9e;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.admin-shell:has(.public-order-page) .public-order-states [data-stage="ready"] .public-order-state-icon {
+  background: #c9f0dc;
+  color: #126344;
+}
+
+.admin-shell:has(.public-order-page) .public-order-states [data-stage="delivered"] .public-order-state-icon {
+  background: #e1d9f5;
+  color: #55418a;
+}
+
+
+/* Ajustes responsive exclusivos de la pantalla pública de consulta. */
+@media (max-width: 767px) {
+  .admin-shell:has(.public-order-page) .public-order-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 30px 18px 28px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-heading h1 {
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-heading p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 22px 18px;
+    border-radius: 0;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form label {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .admin-shell:has(.public-order-page) #public-order-help {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-code-field {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-code-field input {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-submit {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-example {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 16px;
+    border-inline-start: 0;
+    border-top: 1px solid #d7dde5;
+    border-radius: 0;
+  }
+
+  .admin-shell:has(.public-order-page) .public-example-ticket {
+    width: min(100%, 220px);
+    margin-inline: auto;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states li {
+    align-items: center;
+    min-width: 0;
+    padding: 10px 0 0;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states li > div {
+    min-width: 0;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states p {
+    line-height: 1.4;
+  }
+
+  /* Mantiene navbar blanco y sus elementos centrados, sin superposición. */
+  .admin-shell:has(.public-order-page) .admin-topbar-inner {
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 6px;
+    width: 100%;
+    padding-inline: 10px;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav {
+    grid-column: 2;
+    justify-self: center;
+    max-width: 100%;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-snow {
+    inset-block-start: 65px;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-shell:has(.public-order-page) .public-order-page {
+    padding-inline: 12px;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav :is(a, button) {
+    padding-inline: 7px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form {
+    padding-inline: 14px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states p {
+    font-size: 12px;
+  }
+}
+
+
+/* Corrección final de centrado y ancho real en móviles. */
+@media (max-width: 767px) {
+  .admin-shell:has(.public-order-page) {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  .admin-shell:has(.public-order-page) *,
+  .admin-shell:has(.public-order-page) *::before,
+  .admin-shell:has(.public-order-page) *::after {
+    box-sizing: border-box;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-topbar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav {
+    grid-column: 2;
+    justify-self: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account {
+    grid-column: 3;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-page {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 28px 16px 26px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-heading,
+  .admin-shell:has(.public-order-page) .public-order-panel,
+  .admin-shell:has(.public-order-page) .public-order-states {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-self: stretch;
+    overflow: hidden;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form,
+  .admin-shell:has(.public-order-page) .public-order-example {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-controls,
+  .admin-shell:has(.public-order-page) .public-code-field,
+  .admin-shell:has(.public-order-page) .public-order-submit {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-snow {
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+}
+
+
+/* Pequeño grupo de estrellas fugaces: aparece una nueva pasada cada 5 segundos. */
+.public-order-stars {
+  position: fixed;
+  inset: 76px 0 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.public-order-stars::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  background-image:
+    radial-gradient(circle at 18% 4%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 53% 1%, #fff 0 1.3px, transparent 2.4px),
+    radial-gradient(circle at 82% 7%, #fff 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 37% 12%, rgba(255,255,255,.95) 0 1px, transparent 2px);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 3px rgba(255,255,255,.9));
+  animation: public-stars-fall 5s linear infinite;
+}
+
+@keyframes public-stars-fall {
+  0%   { transform: translateY(-12%); opacity: 0; }
+  8%   { opacity: .95; }
+  78%  { opacity: .85; }
+  100% { transform: translateY(105vh); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .public-order-stars { inset-block-start: 65px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-order-stars::before { animation: none; }
+}
+
+
+/* Último ajuste móvil: centra el contenido y mantiene visible el acceso admin. */
+@media (max-width: 767px) {
+  .admin-shell:has(.public-order-page) {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-topbar {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-topbar-inner {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 68px;
+    margin: 0 !important;
+    padding: 8px 54px 8px 10px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav {
+    position: static !important;
+    display: flex;
+    flex: 0 1 auto;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto !important;
+    transform: none !important;
+    white-space: nowrap;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav :is(a, button) {
+    padding-inline: 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account {
+    position: absolute !important;
+    top: 50%;
+    right: 10px !important;
+    left: auto !important;
+    display: block;
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    margin: 0 !important;
+    transform: translateY(-50%);
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account-trigger {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 !important;
+    border-radius: 50%;
+    background: #eaf0f7 !important;
+    color: #34465a !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account-trigger > svg:first-child {
+    display: block !important;
+    width: 18px;
+    height: 18px;
+    visibility: visible !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account-name,
+  .admin-shell:has(.public-order-page) .admin-account-trigger > .admin-chevron {
+    display: none !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-page {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 28px 16px 26px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-heading,
+  .admin-shell:has(.public-order-page) .public-order-panel,
+  .admin-shell:has(.public-order-page) .public-order-states {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-self: stretch;
+    overflow: hidden;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form,
+  .admin-shell:has(.public-order-page) .public-order-example {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-shell:has(.public-order-page) .admin-topbar-inner {
+    padding-right: 48px !important;
+    padding-left: 6px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav :is(a, button) {
+    padding-inline: 6px;
+    gap: 3px;
+    font-size: 11px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-page {
+    padding-inline: 12px !important;
+  }
+}
+
+
+/* Responsive fluido: la página pública siempre cabe en el ancho real del dispositivo. */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  html,
+  body,
+  #root {
+    overflow-x: hidden;
+  }
+
+  .admin-shell:has(.public-order-page) {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    overflow-x: clip !important;
+  }
+
+  .admin-shell:has(.public-order-page) *,
+  .admin-shell:has(.public-order-page) *::before,
+  .admin-shell:has(.public-order-page) *::after {
+    box-sizing: border-box;
+  }
+
+  /* Navbar: navegación centrada + acceso admin siempre visible a la derecha. */
+  .admin-shell:has(.public-order-page) .admin-topbar,
+  .admin-shell:has(.public-order-page) .admin-topbar-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-topbar-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 36px !important;
+    align-items: center !important;
+    gap: clamp(4px, 2vw, 10px) !important;
+    padding: 8px clamp(8px, 2.5vw, 16px) !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav {
+    grid-column: 1 !important;
+    justify-self: center !important;
+    display: flex !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 3px !important;
+    gap: 2px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav :is(a, button) {
+    min-width: 0 !important;
+    min-height: 34px !important;
+    padding: 5px clamp(5px, 1.8vw, 10px) !important;
+    gap: 4px !important;
+    font-size: clamp(10px, 2.8vw, 13px) !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account {
+    position: static !important;
+    grid-column: 2 !important;
+    justify-self: end !important;
+    display: block !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account-trigger {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    background: #eaf0f7 !important;
+    color: #34465a !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account-trigger > svg:first-child {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account-name,
+  .admin-shell:has(.public-order-page) .admin-account-trigger > .admin-chevron {
+    display: none !important;
+  }
+
+  /* Contenido principal: ancho fluido, sin anchuras mínimas que desborden. */
+  .admin-shell:has(.public-order-page) .public-order-page {
+    display: block !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: clamp(20px, 5vw, 34px) clamp(10px, 4vw, 22px) 28px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-heading,
+  .admin-shell:has(.public-order-page) .public-order-panel,
+  .admin-shell:has(.public-order-page) .public-order-states {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-heading h1 {
+    font-size: clamp(25px, 6vw, 36px);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-heading p {
+    font-size: clamp(13px, 3.7vw, 16px);
+    line-height: 1.45;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form,
+  .admin-shell:has(.public-order-page) .public-order-example {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: clamp(14px, 4vw, 22px) !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form {
+    border-radius: 0 !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-code-field,
+  .admin-shell:has(.public-order-page) .public-order-submit {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-code-field input {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-submit {
+    justify-content: center;
+  }
+
+  .admin-shell:has(.public-order-page) .public-example-ticket {
+    width: min(100%, 230px) !important;
+    margin-inline: auto !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states li {
+    align-items: center;
+    min-width: 0;
+    padding-top: 10px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states li > div {
+    min-width: 0;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-snow,
+  .admin-shell:has(.public-order-page) .public-order-stars {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Teléfonos muy estrechos: compacta navegación y espaciados, sin ocultar admin. */
+@media (max-width: 360px) {
+  .admin-shell:has(.public-order-page) .admin-topbar-inner {
+    grid-template-columns: minmax(0, 1fr) 32px !important;
+    gap: 3px !important;
+    padding-inline: 5px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-account,
+  .admin-shell:has(.public-order-page) .admin-account-trigger {
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .admin-global-nav :is(a, button) {
+    padding-inline: 4px !important;
+    gap: 3px !important;
+    font-size: 10px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-page {
+    padding-inline: 9px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form,
+  .admin-shell:has(.public-order-page) .public-order-example {
+    padding-inline: 12px !important;
+  }
+}
+
+
+/* Escritorio: integra los tres estados en el espacio libre inferior del panel. */
+@media (min-width: 768px) {
+  .admin-shell:has(.public-order-page) .public-order-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-heading {
+    margin-bottom: 24px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-panel {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* El formulario sube ligeramente para dejar una zona limpia a los estados. */
+  .admin-shell:has(.public-order-page) .public-order-form {
+    align-self: start;
+    padding-top: 42px;
+    padding-bottom: 118px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 70%;
+    margin-top: -160px;
+    justify-self: center;
+    margin-bottom: 0;
+    padding: 0 18px 18px;
+    color: #202833;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states li {
+    align-items: center;
+    min-width: 0;
+    border-top: 0;
+    padding-top: 0;
+    gap: 9px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states strong {
+    color: #202833;
+    font-size: 14px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states p {
+    color: #596575;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
+
+/* En móvil, los estados permanecen debajo del panel como antes. */
+@media (max-width: 767px) {
+  .admin-shell:has(.public-order-page) .public-order-form {
+    padding-bottom: clamp(14px, 4vw, 22px) !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states {
+    position: static;
+    width: 100%;
+    margin-top: 18px;
+    padding: 0;
+  }
+}
+
+
+/* Escritorio: centra verticalmente el bloque completo y equilibra sus espacios. */
+@media (min-width: 901px) {
+  .admin-shell:has(.public-order-page) .public-order-page {
+    min-height: calc(100svh - 76px);
+    justify-content: center;
+    padding-top: 0;
+padding-bottom: 100px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-heading {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-panel {
+    margin-top: 0;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form {
+    padding-top: 34px;
+    padding-bottom: 72px;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states {
+    margin-top: -180px;
+    margin-bottom: 0;
+  }
+
+  .public-order-form {
+  padding-top: 34px;
+  padding-bottom: 72px;
+  transform: translateY(50px);
+}
+
+.public-order-states {
+  margin-top: -180px;
+  margin-bottom: 0;
+  transform: translateY(50px);
+}
+}
+
+/* Fondo navideño oscuro y discreto: solo para la pantalla pública de consulta. */
+.admin-shell:has(.public-order-page) {
+  min-height: 100svh;
+  background-color: #080a0f;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.80), rgba(0, 0, 0, 0.80)),
+    url("/fondo-cena-navidena-2560x1440.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* En móviles utiliza el fondo vertical, también muy atenuado. */
+@media (max-width: 767px) {
+  .admin-shell:has(.public-order-page) {
+    background-image:
+      linear-gradient(rgba(5, 7, 11, 0.76), rgba(5, 7, 11, 0.76)),
+      url("/fondo-cena-navidena-movil-1080x1920.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+  }
+}
+
+
+/* Estados dentro del panel solo en móvil. En escritorio se conserva la distribución original. */
+@media (max-width: 660px) {
+  .public-order-page { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .public-order-heading { grid-column: 1; grid-row: 1; }
+  .public-order-panel { grid-column: 1; grid-row: 2; padding-bottom: 68px; }
+  .public-order-states {
+    grid-column: 1; grid-row: 2; align-self: end; z-index: 3; width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 0;
+    padding: 0 12px 12px;
+  }
+  .public-order-states li { align-items: center; gap: 5px; min-width: 0; padding: 0; border-top: 0; }
+  .public-order-state-icon { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 6px; font-size: 14px; }
+  .public-order-states li > div { min-width: 0; }
+  .public-order-states strong {
+    display: block; overflow: hidden; font-size: clamp(10px, 2.9vw, 12px);
+    line-height: 1.2; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .public-order-states p { display: none; }
+}
+
+@media (max-width: 380px) {
+  .public-order-panel { padding-bottom: 64px; }
+  .public-order-states { gap: 3px; padding-inline: 9px; padding-bottom: 10px; }
+  .public-order-states li { gap: 4px; }
+  .public-order-state-icon { flex-basis: 23px; width: 23px; height: 23px; font-size: 12px; }
+  .public-order-states strong { font-size: 10px; }
+}
+
+
+/* Estados dentro del panel: debajo del botón en móvil y sin alterar la vista de escritorio. */
+@media (max-width: 660px) {
+  .admin-shell:has(.public-order-page) .public-order-panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    padding: 16px 16px 8px !important;
+    transform: none !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states {
+    position: static !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-self: auto !important;
+    width: 100% !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 5px 12px 14px !important;
+    background: #eef2f6 !important;
+    color: #202833 !important;
+    transform: none !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states li > div {
+    min-width: 0 !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states strong {
+    display: block !important;
+    overflow: hidden !important;
+    color: #202833 !important;
+    font-size: clamp(10px, 2.9vw, 12px) !important;
+    line-height: 1.2 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states p {
+    display: none !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-example {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    margin: 0 !important;
+    border-top: 1px solid #d9e0e8 !important;
+    border-inline-start: 0 !important;
+    border-radius: 0 0 7px 7px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-shell:has(.public-order-page) .public-order-states {
+    gap: 3px !important;
+    padding-inline: 9px !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states li { gap: 4px !important; }
+  .admin-shell:has(.public-order-page) .public-order-state-icon {
+    flex-basis: 23px !important;
+    width: 23px !important;
+    height: 23px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* En escritorio los estados siguen integrados en la zona izquierda del panel. */
+@media (min-width: 661px) {
+  .admin-shell:has(.public-order-page) .public-order-panel {
+    position: relative !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-form {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-example {
+    grid-column: 2 !important;
+    grid-row: 1 / span 2 !important;
+  }
+
+  .admin-shell:has(.public-order-page) .public-order-states {
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 58px !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 70% !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
+
+
+/* Aviso compacto cuando la consulta del pedido devuelve un error. */
+.admin-shell:has(.public-order-page) .public-order-error-dialog {
+  position: fixed;
+  width: min(calc(100% - 32px), 360px);
+  max-width: 360px;
+  max-height: calc(100svh - 32px);
+  padding: 28px 24px 22px;
+  overflow: visible;
+  border: 1px solid #e4e8ee;
+  border-radius: 16px;
+  background: #fff;
+  color: #202833;
+  text-align: center;
+  box-shadow: 0 22px 65px #11182740;
+}
+.admin-shell:has(.public-order-page) .public-order-error-dialog[open] {
+  animation: public-order-error-enter 180ms ease-out both;
+}
+.admin-shell:has(.public-order-page) .public-order-error-dialog::backdrop {
+  background: #11182780;
+  backdrop-filter: blur(5px);
+}
+@keyframes public-order-error-enter {
+  from { opacity: 0; transform: translateY(8px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.admin-shell:has(.public-order-page) .public-order-error-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #f1f4f7;
+  color: #64748b;
+}
+.admin-shell:has(.public-order-page) .public-order-error-symbol {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fde5e5;
+  color: #c62828;
+  font-size: 29px;
+}
+.admin-shell:has(.public-order-page) .public-order-error-dialog h2 {
+  margin: 0;
+  color: #202833;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.admin-shell:has(.public-order-page) .public-order-error-dialog p {
+  margin: 9px 0 20px;
+  color: #647080;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.admin-shell:has(.public-order-page) .public-order-error-confirm {
+  width: 100%;
+  min-height: 42px;
+  justify-content: center;
+  border-radius: 9px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell:has(.public-order-page) .public-order-error-dialog[open] { animation: none; }
+}
+
+
+/* Campo de consulta: borde gris suave visible al seleccionar. */
+.public-order-page .public-code-field:focus-within {
+  outline: none !important;
+  border: 1px solid #aeb8c5 !important;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.16) !important;
+}
+
+.public-order-page .public-code-field input,
+.public-order-page .public-code-field input:focus,
+.public-order-page .public-code-field input:focus-visible {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
