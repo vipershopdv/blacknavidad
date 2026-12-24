@@ -77,7 +77,7 @@ export default function PublicHome() {
   return (
     <main className="public-order-page" aria-labelledby="public-order-heading">
       <header className="public-order-heading">
-        <div className="public-order-brand"><LuCookingPot aria-hidden="true" /> Inv. Salas <span>Servicio de asados</span></div>
+        <div className="public-order-brand"><LuCookingPot aria-hidden="true" /> Inv. Salas <span>Servicio de asados 2026</span></div>
         <h1 id="public-order-heading">Consulta tu pedido</h1>
         <p>Revisa si tus fuentes ya están listas para recoger.</p>
       </header>
@@ -85,7 +85,7 @@ export default function PublicHome() {
       <section className="public-order-panel" aria-label="Consultar por número de pedido">
         <form className="public-order-form" onSubmit={handleSubmit}>
           <label htmlFor="service-code">Número de pedido</label>
-          <p id="public-order-help">Escribe el número que aparece en la nota de venta que te entregamos en papel.</p>
+          <p id="public-order-help">Escribe el número que aparece en el ticket que te entregamos en la tienda.</p>
           <div className="public-order-controls">
             <div className="public-code-field">
               <LuHash aria-hidden="true" />
@@ -106,12 +106,11 @@ export default function PublicHome() {
         </form>
 
         <figure className="public-order-example">
-          <figcaption>Ubica el número en tu nota</figcaption>
+          <figcaption>Ubica el número en tu Ticket</figcaption>
           <div className="public-example-ticket">
-            <img src={`${import.meta.env.BASE_URL}nota-venta-ejemplo.png`} width="422" height="547"
-              alt="Nota de venta de ejemplo. El número de pedido C-5 está marcado con un círculo, debajo de la dirección web." />
-            <span className="public-example-highlight" aria-hidden="true" />
-          </div>
+  <img src={`${import.meta.env.BASE_URL}nota-venta-ejemplo.png`} width="422" height="547"
+    alt="Ticket de ejemplo. El número de pedido C-5 aparece debajo de la dirección web." />
+</div>
         </figure>
       </section>
 

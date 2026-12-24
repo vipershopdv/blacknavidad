@@ -29,7 +29,7 @@ export const buildPrintHTML = (client) => {
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Nota de venta</title>
+  <title>Ticket</title>
   <style>
     @page { size: auto; margin: 0; }
     * { box-sizing: border-box; }
@@ -59,8 +59,8 @@ export const buildPrintHTML = (client) => {
 </head>
 <body>
   <header>
-    <h1>Nota de venta</h1>
-    <p>Servicio de asados</p>
+    <h1>Ticket</h1>
+    <p>Servicio de asados 2026</p>
     <p>Temporada de Navidad y Año Nuevo</p>
   </header>
   <div class="lookup-box">
