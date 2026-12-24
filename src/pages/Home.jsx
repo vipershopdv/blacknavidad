@@ -28,7 +28,7 @@ export default function Home({
   return (
     <>
       <div className="dashboard-toolbar">
-        <h1>Dashboard</h1>
+        <h1>ESTADO DE PEDIDOS 2026</h1>
         <div className="dashboard-actions">
           <div className="dashboard-search">
             <FontAwesomeIcon icon={faMagnifyingGlass} />

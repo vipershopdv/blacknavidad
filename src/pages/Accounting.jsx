@@ -23,8 +23,8 @@ export default function Accounting({ clients = [] }) {
     ["Total de pedidos", formatMoney(summary.total), LuReceiptText],
     ["En caja", formatMoney(summary.cash), LuWallet],
     ["Por cobrar", formatMoney(summary.pending), LuClock],
-    ["Fuentes", summary.sources, LuLayers],
-    ["Clientes", clients.length, LuUsers],
+    ["Total de Fuentes", summary.sources, LuLayers],
+    ["Clientes Registrados", clients.length, LuUsers],
   ];
   const statuses = [
     ["En espera", summary.espera, LuClock],
