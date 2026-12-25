@@ -12,18 +12,11 @@ export default function ClientCard({ client, onClick }) {
 
 Ya puedes venir a recoger lo que mandó a hornear con nosotros.
 
-ID de espera: ${client?.id ?? ""}
-
-N. de fuentes: ${client?.fuentes ?? ""}
-
-Monto total:
-${formatMoney(client?.total)}
-
-Adelanto:
-${formatMoney(client?.adelanto)}
-
-Debe:
-${formatMoney(client?.debe)}
+Numero de Pedido: ${client?.id ?? ""}
+Numero de Fuentes: ${client?.fuentes ?? ""}
+Monto Total: ${formatMoney(client?.total)}
+Adelanto: ${formatMoney(client?.adelanto)}
+Debe: ${formatMoney(client?.debe)}
 
 Gracias por su preferencia.
 ¡Feliz Navidad!`;
